@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block heading %}Focus tracker{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="muted">Capture intentional work sessions and build a clearer picture of your focus.</p></section>
+<div class="focus-layout">
+<section class="panel timer-panel"><span class="eyebrow">FOCUS SESSION</span><div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><small>MINUTES:SECONDS</small></div></div><div class="timer-controls"><button class="btn primary" id="startTimer">Start</button><button class="btn secondary" id="pauseTimer">Pause</button><button class="btn ghost" id="resetTimer">Reset</button></div><p class="muted tiny">Timer runs in this browser tab. Save the completed duration below to add it to your analytics.</p></section>
+<section class="panel"><span class="eyebrow">LOG A SESSION</span><h3>Record focus time</h3><form method="post" class="form-stack"><label>Duration in minutes<input type="number" name="minutes" min="1" max="240" placeholder="e.g. 25" required></label><label>What did you work on? <span class="optional">OPTIONAL</span><textarea name="note" rows="3" placeholder="e.g. Studied Python functions"></textarea></label><button class="btn primary full">Save focus session →</button></form></section>
+</div>
+{% endblock %}
