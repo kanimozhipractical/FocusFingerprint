@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pomodoro Statistics | FocusFingerprint{% endblock %}
+
+{% block heading %}Pomodoro Statistics{% endblock %}
+
+{% block content %}
+
+<div class="pomodoro-stats-grid">
+
+    <div class="pomodoro-stat-card">
+        <span>🎯</span>
+        <h3>Total Sessions</h3>
+        <h1>{{ total_sessions }}</h1>
+        <p>Completed focus sessions</p>
+    </div>
+
+    <div class="pomodoro-stat-card">
+        <span>⏱️</span>
+        <h3>Total Focus Minutes</h3>
+        <h1>{{ total_minutes }}</h1>
+        <p>Minutes spent focusing</p>
+    </div>
+
+    <div class="pomodoro-stat-card">
+        <span>🔥</span>
+        <h3>Today's Sessions</h3>
+        <h1>{{ today_sessions }}</h1>
+        <p>Sessions completed today</p>
+    </div>
+
+</div>
+
+<div class="pomodoro-stats-actions">
+    <a href="{{ url_for('pomodoro_page') }}">⏱️ Back to Pomodoro Timer</a>
+</div>
+
+{% endblock %}
