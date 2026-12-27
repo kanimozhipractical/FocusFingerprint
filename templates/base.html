@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FocusFingerprint{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">F</span><span>Focus<span class="brand-light">Fingerprint</span></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      
+   <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">◫ <span>Overview</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'tasks_page' else '' }}" href="{{ url_for('tasks_page') }}">▤ <span>My Tasks</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'focus_page' else '' }}" href="{{ url_for('focus_page') }}">◷ <span>Focus Tracker</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'distractions_page' else '' }}" href="{{ url_for('distractions_page') }}">◎ <span>Distractions</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'analytics' else '' }}" href="{{ url_for('analytics') }}">📊 <span>Analytics</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'goals_page' else '' }}" href="{{ url_for('goals_page') }}">🎯 <span>Daily Goals</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'streak_page' else '' }}" href="{{ url_for('streak_page') }}">🔥 <span>Focus Streak</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'calendar_page' else '' }}" href="{{ url_for('calendar_page') }}">📅 <span>Calendar</span></a>
+
+<a class="{{ 'active' if request.endpoint == 'insights_page' else '' }}" href="{{ url_for('insights_page') }}">🧠 <span>Smart Insights</span></a>
+<a class="{{ 'active' if request.endpoint == 'pomodoro_page' else '' }}"
+   href="{{ url_for('pomodoro_page') }}">
+   ⏱️ <span>Pomodoro Timer</span>
+</a>
+<a class="{{ 'active' if request.endpoint == 'pomodoro_stats' else '' }}"
+   href="{{ url_for('pomodoro_stats') }}">
+   📈 <span>Pomodoro Stats</span>
+</a>
+<a class="{{ 'active' if request.endpoint == 'profile_page' else '' }}"
+   href="{{ url_for('profile_page') }}">
+   👤 <span>My Profile</span>
+</a>
+
+<a class="{{ 'active' if request.endpoint == 'change_password' else '' }}"
+   href="{{ url_for('change_password') }}">
+   🔐 <span>Change Password</span>
+</a>
+<a href="{{ url_for('logout') }}">
+    🚪 <span>Logout</span>
+</a>
+    </nav>
+   
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">PERSONAL PRODUCTIVITY SYSTEM</span><h1>{% block heading %}Overview{% endblock %}</h1></div><div class="top-date">{{ now_label if now_label else "YOUR DAILY WORKSPACE" }}</div></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+<main class="auth-wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+  {% block auth %}{% endblock %}
+</main>
+{% endif %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>
