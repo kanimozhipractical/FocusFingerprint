@@ -1,0 +1,215 @@
+
+{% extends "base.html" %}
+
+{% block heading %}Focus Calendar Heatmap{% endblock %}
+
+{% block content %}
+
+<style>
+.calendar-wrapper {
+    display: grid;
+    gap: 22px;
+}
+
+.calendar-header {
+    background: #171a2b;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #292d43;
+}
+
+.calendar-header h2 {
+    margin-bottom: 8px;
+}
+
+.calendar-header p {
+    color: #9295aa;
+}
+
+.calendar-card {
+    background: #171a2b;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #292d43;
+    overflow-x: auto;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(65px, 1fr));
+    gap: 10px;
+    min-width: 490px;
+}
+
+.calendar-day-name {
+    text-align: center;
+    color: #9295aa;
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+.calendar-cell {
+    min-height: 75px;
+    border-radius: 10px;
+    background: #292d43;
+    padding: 10px 5px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+.calendar-cell.empty {
+    background: transparent;
+}
+
+.calendar-cell .day-number {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.calendar-cell .minutes {
+    font-size: 11px;
+    color: #ffffff;
+}
+
+.level-1 {
+    background: #24543f;
+}
+
+.level-2 {
+    background: #26734d;
+}
+
+.level-3 {
+    background: #2da968;
+}
+
+.level-4 {
+    background: #42d68b;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+    color: #9295aa;
+    font-size: 12px;
+}
+
+.legend-box {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    background: #292d43;
+}
+
+.calendar-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.summary-card {
+    background: #171a2b;
+    border: 1px solid #292d43;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.summary-card p {
+    color: #9295aa;
+    font-size: 13px;
+}
+
+.summary-card h3 {
+    margin-top: 10px;
+    font-size: 25px;
+}
+
+@media(max-width: 650px) {
+    .calendar-summary {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="calendar-wrapper">
+
+    <div class="calendar-header">
+        <h2>📅 {{ year }} - {{ "%02d"|format(month) }}</h2>
+        <p>Your monthly focus activity at a glance.</p>
+    </div>
+
+    <div class="calendar-summary">
+
+        <div class="summary-card">
+            <p>Total Focus Minutes</p>
+            <h3>{{ total_minutes }}</h3>
+        </div>
+
+        <div class="summary-card">
+            <p>Active Days</p>
+            <h3>{{ active_days }}</h3>
+        </div>
+
+        <div class="summary-card">
+            <p>Daily Average</p>
+            <h3>{{ average_minutes }} min</h3>
+        </div>
+
+    </div>
+
+    <div class="calendar-card">
+
+        <div class="calendar-grid">
+
+            {% for day_name in ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] %}
+                <div class="calendar-day-name">
+                    {{ day_name }}
+                </div>
+            {% endfor %}
+
+            {% for cell in calendar_days %}
+
+                {% if cell.day == 0 %}
+
+                    <div class="calendar-cell empty"></div>
+
+                {% else %}
+
+                    <div class="calendar-cell {{ cell.level }}"
+                         title="{{ cell.day }} - {{ cell.minutes }} focus minutes">
+
+                        <span class="day-number">{{ cell.day }}</span>
+
+                        <span class="minutes">
+                            {{ cell.minutes }} min
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <div class="calendar-legend">
+            Less
+            <span class="legend-box"></span>
+            <span class="legend-box level-1"></span>
+            <span class="legend-box level-2"></span>
+            <span class="legend-box level-3"></span>
+            <span class="legend-box level-4"></span>
+            More
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
