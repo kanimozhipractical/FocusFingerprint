@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pomodoro Timer | FocusFingerprint{% endblock %}
+
+{% block heading %}Pomodoro Focus Timer{% endblock %}
+
+{% block content %}
+
+<div class="pomodoro-wrapper">
+
+    <div class="pomodoro-card">
+
+        <h2 id="timer-mode">Focus Time</h2>
+
+        <div class="timer-circle">
+            <div id="timer-display">25:00</div>
+        </div>
+
+        <p id="timer-message">Stay focused. You've got this!</p>
+
+        <div class="timer-buttons">
+            <button onclick="startTimer()">▶ Start</button>
+            <button onclick="pauseTimer()">⏸ Pause</button>
+            <button onclick="resetTimer()">↻ Reset</button>
+        </div>
+
+        <div class="timer-modes">
+            <button onclick="setMode('focus')">Focus 25 min</button>
+            <button onclick="setMode('break')">Break 5 min</button>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+let timer;
+let timeLeft = 25 * 60;
+let currentMode = "focus";
+
+function updateDisplay() {
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    document.getElementById("timer-display").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+async function saveFocusSession() {
+    try {
+        const response = await fetch("/save-pomodoro", {
+            method: "POST"
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            document.getElementById("timer-message").textContent =
+                "Focus session completed and saved successfully!";
+        }
+    } catch (error) {
+        document.getElementById("timer-message").textContent =
+            "Session save failed. Please try again.";
+    }
+}
+
+function startTimer() {
+    if (timer) return;
+
+    timer = setInterval(() => {
+        if (timeLeft > 0) {
+            timeLeft--;
+            updateDisplay();
+        } else {
+            clearInterval(timer);
+            timer = null;
+
+            if (currentMode === "focus") {
+                saveFocusSession();
+            } else {
+                document.getElementById("timer-message").textContent =
+                    "Break completed! Ready to focus again?";
+            }
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(timer);
+    timer = null;
+}
+
+function resetTimer() {
+    pauseTimer();
+
+    timeLeft = currentMode === "focus" ? 25 * 60 : 5 * 60;
+
+    updateDisplay();
+}
+
+function setMode(mode) {
+    pauseTimer();
+
+    currentMode = mode;
+    timeLeft = mode === "focus" ? 25 * 60 : 5 * 60;
+
+    document.getElementById("timer-mode").textContent =
+        mode === "focus" ? "Focus Time" : "Break Time";
+
+    document.getElementById("timer-message").textContent =
+        mode === "focus" ? "Stay focused. You've got this!" :
+        "Relax and refresh yourself!";
+
+    updateDisplay();
+}
+
+updateDisplay();
+</script>
+{% endblock %}
