@@ -1,0 +1,618 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.analytics-wrapper {
+    display: grid;
+    gap: 24px;
+    padding: 10px 0;
+}
+
+.analytics-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.analytics-heading h1 {
+    color: #ffffff;
+    font-size: 28px;
+    margin: 0;
+}
+
+.analytics-heading p {
+    color: #999bb2;
+    margin-top: 8px;
+}
+
+/* TOP SUMMARY CARDS */
+.analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.analytics-card {
+    min-width: 0;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #171a2b;
+    border: 1px solid #292d43;
+    border-radius: 16px;
+    padding: 22px;
+    box-sizing: border-box;
+}
+
+.analytics-card span {
+    color: #999bb2;
+    font-size: 13px;
+}
+
+.analytics-card h2 {
+    font-size: 29px;
+    margin: 12px 0 0;
+    color: #ffffff;
+}
+
+/* CHARTS */
+.analytics-grid-new {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+}
+
+.analytics-panel {
+    background: #171a2b;
+    border: 1px solid #292d43;
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.analytics-panel h3 {
+    color: #ffffff;
+    margin: 12px 0 20px;
+    font-size: 19px;
+}
+
+.analytics-tag {
+    color: #a99aff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+/* FINGERPRINT */
+.fingerprint-box {
+    background: linear-gradient(135deg, #1c2037, #171a2b);
+    border: 1px solid #39345e;
+    border-radius: 20px;
+    padding: 28px;
+}
+
+.fingerprint-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.fingerprint-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #302951;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.fingerprint-header h2 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 22px;
+}
+
+.fingerprint-header p {
+    color: #a5a7bd;
+    margin: 6px 0 0;
+}
+
+.fingerprint-description {
+    color: #c1c2d3;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.fingerprint-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.fingerprint-stat {
+    background: #22263d;
+    border: 1px solid #343853;
+    border-radius: 13px;
+    padding: 17px;
+    min-width: 0;
+}
+
+.fingerprint-stat span {
+    color: #a5a7bd;
+    font-size: 12px;
+}
+
+.fingerprint-stat h3 {
+    color: #ffffff;
+    font-size: 23px;
+    margin: 10px 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* RECOMMENDATIONS */
+.recommendations-section {
+    background: #171a2b;
+    border: 1px solid #292d43;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.section-title {
+    color: #ffffff;
+    font-size: 21px;
+    margin: 0 0 20px;
+}
+
+.recommendations-list {
+    display: grid;
+    gap: 14px;
+}
+
+.recommendation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #22263d;
+    border: 1px solid #343853;
+    border-radius: 13px;
+    padding: 17px;
+}
+
+.recommendation-icon {
+    font-size: 23px;
+}
+
+.recommendation-item h4 {
+    color: #ffffff;
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+.recommendation-item p {
+    color: #a5a7bd;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* WEEKLY REPORT */
+.weekly-report {
+    background: #171a2b;
+    border: 1px solid #292d43;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.weekly-report h3 {
+    color: #ffffff;
+    margin: 0 0 8px;
+}
+
+.weekly-summary {
+    color: #a5a7bd;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.weekly-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.weekly-stat {
+    background: #22263d;
+    border-radius: 13px;
+    padding: 17px;
+    min-width: 0;
+}
+
+.weekly-stat span {
+    color: #a5a7bd;
+    font-size: 12px;
+}
+
+.weekly-stat h3 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .analytics-grid-new {
+        grid-template-columns: 1fr;
+    }
+
+    .fingerprint-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .analytics-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .fingerprint-stats,
+    .weekly-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-heading h1 {
+        font-size: 23px;
+    }
+
+    .fingerprint-box,
+    .analytics-panel,
+    .recommendations-section,
+    .weekly-report {
+        padding: 18px;
+    }
+}
+.export-btn {
+    display: inline-block;
+    background: #7565d9;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.export-btn:hover {
+    background: #9585ff;
+    transform: translateY(-2px);
+}
+</style>
+
+<div class="analytics-wrapper">
+
+    <!-- PAGE HEADING -->
+    <div class="analytics-heading">
+        <div>
+            <a href="{{ url_for('export_analytics') }}"
+   class="export-btn">
+    ⬇ Download Report
+</a>
+            <p>Understand your focus habits and productivity patterns.</p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="analytics-cards">
+
+        <div class="analytics-card">
+            <span>Total Focus Minutes</span>
+            <h2>{{ total_minutes }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Focus Sessions</span>
+            <h2>{{ session_count }}</h2>
+        </div>
+
+        <div class="analytics-card">
+            <span>Active Days</span>
+            <h2>{{ active_days }}</h2>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="analytics-grid-new">
+
+        <section class="analytics-panel">
+            <span class="analytics-tag">FOCUS PERFORMANCE</span>
+            <h3>Focus Time Trend</h3>
+            <div class="chart-container">
+                <canvas id="focusChart"></canvas>
+            </div>
+        </section>
+
+        <section class="analytics-panel">
+            <span class="analytics-tag">DISTRACTION ANALYSIS</span>
+            <h3>Distraction Breakdown</h3>
+            <div class="chart-container">
+                <canvas id="distractionChart"></canvas>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- PRODUCTIVITY FINGERPRINT -->
+    <section class="fingerprint-box">
+
+        <div class="fingerprint-header">
+            <div class="fingerprint-icon">🧠</div>
+
+            <div>
+                <h2>Your Productivity Fingerprint</h2>
+                <p>{{ fingerprint }}</p>
+            </div>
+        </div>
+
+        <p class="fingerprint-description">
+            {{ description }}
+        </p>
+
+        <div class="fingerprint-stats">
+
+            <div class="fingerprint-stat">
+                <span>Total Focus Time</span>
+                <h3>{{ total_minutes }} min</h3>
+            </div>
+
+            <div class="fingerprint-stat">
+                <span>Average Session</span>
+                <h3>{{ average_session }} min</h3>
+            </div>
+
+            <div class="fingerprint-stat">
+                <span>Active Days</span>
+                <h3>{{ active_days }}</h3>
+            </div>
+
+            <div class="fingerprint-stat">
+                <span>Best Focus Time</span>
+                <h3>{{ best_minutes }} min</h3>
+            </div>
+
+        </div>
+
+        <p class="fingerprint-description">
+            <strong>Best Focus Day:</strong>
+            {{ best_day if best_day else "Not available yet" }}
+        </p>
+
+    </section>
+
+    <!-- SMART RECOMMENDATIONS -->
+    <section class="recommendations-section">
+
+        <h2 class="section-title">✨ Smart Productivity Recommendations</h2>
+
+        <div class="recommendations-list">
+
+            {% for item in recommendations %}
+            <div class="recommendation-item">
+
+                <div class="recommendation-icon">
+                    {{ item.icon }}
+                </div>
+
+                <div>
+                    <h4>{{ item.title }}</h4>
+                    <p>{{ item.message }}</p>
+                </div>
+
+            </div>
+            {% else %}
+            <p class="weekly-summary">
+                No recommendations available yet.
+            </p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- WEEKLY PRODUCTIVITY REPORT -->
+    <section class="weekly-report">
+
+        <h2 class="section-title">📊 Weekly Productivity Report</h2>
+
+        <p class="weekly-summary">
+            {{ weekly_summary }}
+        </p>
+
+        <div class="weekly-stats">
+
+            <div class="weekly-stat">
+                <span>Weekly Focus Time</span>
+                <h3>{{ weekly_total }} min</h3>
+            </div>
+
+            <div class="weekly-stat">
+                <span>Weekly Sessions</span>
+                <h3>{{ weekly_sessions }}</h3>
+            </div>
+
+            <div class="weekly-stat">
+                <span>Average Per Day</span>
+                <h3>{{ weekly_average }} min</h3>
+            </div>
+
+        </div>
+
+        <p class="weekly-summary" style="margin-top:20px;">
+            <strong>Best Day This Week:</strong>
+            {{ weekly_best_day if weekly_best_day else "No focus records yet" }}
+            {% if weekly_best_day %}
+                – {{ weekly_best_minutes }} minutes
+            {% endif %}
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<!-- CHART DATA -->
+<script id="analytics-data" type="application/json">
+{
+    "labels": {{ labels | tojson }},
+    "values": {{ values | tojson }},
+    "categories": {{ categories | map(attribute='category') | list | tojson }},
+    "totals": {{ categories | map(attribute='total') | list | tojson }}
+}
+</script>
+
+<!-- CHART.JS -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dataElement = document.getElementById("analytics-data");
+
+    if (!dataElement) {
+        console.error("Analytics data element missing!");
+        return;
+    }
+
+    const chartData = JSON.parse(dataElement.textContent);
+
+    const labels = chartData.labels;
+    const values = chartData.values;
+    const categories = chartData.categories;
+    const totals = chartData.totals;
+
+    // FOCUS LINE CHART
+    const focusElement = document.getElementById("focusChart");
+
+    if (focusElement && typeof Chart !== "undefined") {
+
+        new Chart(focusElement, {
+            type: "line",
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: "Focus Minutes",
+                    data: values,
+                    borderColor: "#a99aff",
+                    backgroundColor: "rgba(169,154,255,0.15)",
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointBackgroundColor: "#a99aff"
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#ffffff"
+                        }
+                    }
+                },
+
+                scales: {
+                    x: {
+                        ticks: {
+                            color: "#a5a7bd"
+                        },
+                        grid: {
+                            color: "rgba(255,255,255,0.05)"
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#a5a7bd"
+                        },
+                        grid: {
+                            color: "rgba(255,255,255,0.05)"
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // DISTRACTION DOUGHNUT CHART
+    const distractionElement = document.getElementById("distractionChart");
+
+    if (distractionElement && typeof Chart !== "undefined") {
+
+        new Chart(distractionElement, {
+            type: "doughnut",
+
+            data: {
+                labels: categories,
+
+                datasets: [{
+                    data: totals,
+
+                    backgroundColor: [
+                        "#a99aff",
+                        "#68d9bb",
+                        "#ffbb75",
+                        "#ff829b",
+                        "#6ca9ef",
+                        "#d18bea"
+                    ],
+
+                    borderWidth: 2,
+                    borderColor: "#171a2b"
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: "bottom",
+
+                        labels: {
+                            color: "#ffffff",
+                            padding: 18
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+});
+</script>
+
+{% endblock %}
