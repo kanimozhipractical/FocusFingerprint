@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block heading %}Distraction tracker{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="muted">Notice interruptions without judgement. Awareness is the first step to change.</p></section>
+<section class="panel"><span class="eyebrow">LOG AN INTERRUPTION</span><h3>What pulled your attention away?</h3><form method="post" class="form-stack narrow"><label>Distraction category<select name="category"><option>Social media</option><option>Phone notification</option><option>Noise</option><option>People</option><option>Multitasking</option><option>Tiredness</option><option>Other</option></select></label><label>Optional note<textarea name="note" rows="2" placeholder="Add a little context"></textarea></label><button class="btn primary">Record distraction →</button></form></section>
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Distraction history</h3></div></div>
+{% if entries %}<div class="task-list">{% for e in entries %}<div class="task-row"><span class="category-dot"></span><span>{{ e.category }}{% if e.note %}<small class="sub-note"> — {{ e.note }}</small>{% endif %}</span><small>{{ e.created_at }}</small></div>{% endfor %}</div>{% else %}<div class="empty-state"><b>No distractions recorded</b><p>Your history will appear here.</p></div>{% endif %}</section>
+{% endblock %}
