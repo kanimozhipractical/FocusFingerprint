@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block heading %}My tasks{% endblock %}
+{% block content %}
+<section class="page-intro"><p class="muted">Keep your priorities visible. Progress starts with one clear task.</p></section>
+<section class="panel">
+  <div class="panel-head"><div><span class="eyebrow">TASK MANAGER</span><h3>Add a task</h3></div></div>
+  <form method="post" class="inline-form"><input name="title" placeholder="What do you want to work on?" required maxlength="120"><button class="btn primary">Add task +</button></form>
+</section>
+<section class="panel task-panel"><div class="panel-head"><div><span class="eyebrow">YOUR LIST</span><h3>All tasks <span class="count">{{ tasks|length }}</span></h3></div></div>
+{% if tasks %}<div class="task-list">{% for task in tasks %}<div class="task-row task-manage"><form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}"><button class="check-btn {{ 'checked' if task.status == 'Completed' else '' }}" aria-label="Toggle task">{% if task.status == 'Completed' %}✓{% endif %}</button></form><span class="{{ 'completed' if task.status == 'Completed' else '' }}">{{ task.title }}</span><small>{{ task.status }}</small><form method="post" action="{{ url_for('delete_task', task_id=task.id) }}"><button class="delete-btn" aria-label="Delete task">×</button></form></div>{% endfor %}</div>{% else %}<div class="empty-state"><div class="empty-icon">＋</div><b>No tasks yet</b><p>Add your first task above.</p></div>{% endif %}
+</section>
+{% endblock %}
