@@ -1,0 +1,175 @@
+
+{% extends "base.html" %}
+
+{% block heading %}Focus Streak Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+.streak-wrapper {
+    display: grid;
+    gap: 22px;
+}
+
+.streak-hero {
+    background: linear-gradient(135deg, #292044, #171a2b);
+    border: 1px solid #514078;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+.streak-fire {
+    font-size: 55px;
+}
+
+.streak-hero h2 {
+    color: white;
+    font-size: 25px;
+}
+
+.streak-number {
+    color: #ffad5c;
+    font-size: 65px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.streak-hero p {
+    color: #b9b8ce;
+}
+
+.streak-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.streak-card {
+    background: #171a2b;
+    border: 1px solid #292d43;
+    border-radius: 16px;
+    padding: 23px;
+}
+
+.streak-card span {
+    color: #a5a7bd;
+    font-size: 13px;
+}
+
+.streak-card h2 {
+    color: #a99aff;
+    font-size: 30px;
+    margin: 12px 0 0;
+}
+
+.streak-message {
+    background: #202640;
+    border: 1px solid #343853;
+    padding: 20px;
+    border-radius: 15px;
+    color: #68d9bb;
+    line-height: 1.6;
+}
+
+.streak-info {
+    background: #171a2b;
+    border: 1px solid #292d43;
+    padding: 23px;
+    border-radius: 16px;
+}
+
+.streak-info h3 {
+    color: white;
+}
+
+.streak-info p {
+    color: #a5a7bd;
+    line-height: 1.7;
+}
+
+@media(max-width: 700px) {
+    .streak-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .streak-number {
+        font-size: 48px;
+    }
+}
+</style>
+
+<div class="streak-wrapper">
+
+    <!-- CURRENT STREAK -->
+    <section class="streak-hero">
+
+        <div class="streak-fire">🔥</div>
+
+        <h2>Current Focus Streak</h2>
+
+        <div class="streak-number">
+            {{ current_streak }}
+        </div>
+
+        <p>Consecutive Days of Focus</p>
+
+        <p>{{ streak_message }}</p>
+
+    </section>
+
+    <!-- STREAK STATISTICS -->
+    <section class="streak-grid">
+
+        <div class="streak-card">
+            <span>🏆 Longest Streak</span>
+            <h2>{{ longest_streak }} Days</h2>
+        </div>
+
+        <div class="streak-card">
+            <span>📅 Total Active Days</span>
+            <h2>{{ active_days }} Days</h2>
+        </div>
+
+        <div class="streak-card">
+            <span>📊 This Week</span>
+            <h2>{{ weekly_active_days }}/7 Days</h2>
+        </div>
+
+    </section>
+
+    <!-- MOTIVATION -->
+    <section class="streak-message">
+        <strong>💡 Consistency Tip</strong>
+        <p>
+            Focus for at least a few minutes every day.
+            Small daily improvements can build a powerful productivity habit.
+        </p>
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="streak-info">
+
+        <h3>How Focus Streak Works</h3>
+
+        <p>
+            1. Complete at least one focus session in a day.
+        </p>
+
+        <p>
+            2. Continue recording focus sessions on consecutive days.
+        </p>
+
+        <p>
+            3. Your current streak increases when you maintain your daily habit.
+        </p>
+
+        <p>
+            4. Your longest streak records your highest consecutive-day achievement.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}
