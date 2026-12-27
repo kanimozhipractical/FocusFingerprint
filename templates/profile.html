@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+
+{% block heading %}My Profile{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-wrapper {
+    display: grid;
+    gap: 22px;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, #252344, #183d48);
+    border: 1px solid #393653;
+    padding: 28px;
+    border-radius: 18px;
+}
+
+.profile-header p {
+    color: #c0c2d5;
+    margin-top: 8px;
+}
+
+.profile-card {
+    background: #171a2b;
+    border: 1px solid #292d43;
+    border-radius: 18px;
+    padding: 28px;
+    max-width: 650px;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8c7cf0, #52c6ae);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.profile-field {
+    margin-top: 22px;
+}
+
+.profile-field label {
+    display: block;
+    color: #c0c2d5;
+    margin-bottom: 9px;
+}
+
+.profile-field input {
+    width: 100%;
+    padding: 13px;
+    background: #22263b;
+    border: 1px solid #383d58;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.profile-field input:focus {
+    border-color: #8c7cf0;
+}
+
+.profile-button {
+    margin-top: 25px;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #7564dc, #4b9fbd);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-button:hover {
+    opacity: 0.9;
+}
+
+.profile-note {
+    color: #9295aa;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media(max-width: 600px) {
+    .profile-card {
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="profile-wrapper">
+
+    <div class="profile-header">
+        <h2>👤 Personal Profile</h2>
+        <p>Manage your personal information and account details.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            {{ user["name"][0]|upper if user["name"] else "U" }}
+        </div>
+
+        <h2>{{ user["name"] }}</h2>
+        <p style="color:#9295aa;">FocusFingerprint Member</p>
+
+        <form method="POST">
+
+            <div class="profile-field">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ user['name'] }}"
+                    maxlength="80"
+                    required
+                >
+            </div>
+
+            <div class="profile-field">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ user['email'] }}"
+                    maxlength="254"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="profile-button">
+                💾 Save Profile
+            </button>
+
+        </form>
+
+        <p class="profile-note">
+            Your updated details will be saved to your account.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
